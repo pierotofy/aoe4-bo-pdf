@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AOE4 Build Order to PDF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Age of Empires IV Utility</p>
+        <h1>Convert .bo build orders into PDFs.</h1>
+        <p class="hero-text">
+          Load a build order file, then export or print it directly from the browser.
+        </p>
+      </div>
+      <div class="hero-card">
+        <p class="hero-card-label">Workflow</p>
+        <ol>
+          <li>Choose a <strong>.bo</strong> file</li>
+          <li>Review the live PDF preview</li>
+          <li>Export or print the result</li>
+        </ol>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel controls-panel">
+        <div class="panel-header">
+          <h2>Build Order Input</h2>
+          <p>Browser-only. No installs, no build step.</p>
+        </div>
+
+        <label class="upload-zone" for="file-input">
+          <input id="file-input" type="file" accept=".bo,.json" />
+          <span class="upload-kicker">Select File</span>
+          <strong>Drop in an AOE4 build order</strong>
+          <span class="upload-hint">Supports the JSON-based <strong>.bo</strong> files exported from AOE4 build order tools.</span>
+        </label>
+
+        <div id="status-banner" class="status-banner" aria-live="polite">
+          Waiting for a .bo file.
+        </div>
+
+        <div class="summary-grid" id="summary-grid">
+          <article class="summary-card empty-card">
+            <span>Nothing loaded yet</span>
+            <p>Choose a file to generate a preview and populate build details.</p>
+          </article>
+        </div>
+
+        <div class="action-row">
+          <button id="download-button" type="button" class="action-button primary" disabled>Export PDF</button>
+          <button id="print-button" type="button" class="action-button secondary" disabled>Print PDF</button>
+        </div>
+      </section>
+
+      <section class="panel preview-panel">
+        <div class="panel-header preview-header">
+          <div>
+            <h2>PDF Preview</h2>
+            <p id="preview-caption">Load a build order to render a preview.</p>
+          </div>
+          <span class="preview-pill">Live</span>
+        </div>
+
+        <div class="preview-frame-wrap" id="preview-frame-wrap">
+          <div class="preview-placeholder" id="preview-placeholder">
+            <h3>Preview not ready</h3>
+            <p>The generated PDF will appear here as soon as a valid .bo file is loaded.</p>
+          </div>
+          <iframe id="pdf-preview" title="PDF preview"></iframe>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
